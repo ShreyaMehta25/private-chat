@@ -167,11 +167,11 @@ Navigate to:
 Firestore Database→ Rules
 
 Replace all rules with:
-
+(start copying from rules_version='2')
 rules_version = '2';
 
 service cloud.firestore {
-match /databases/{database}/documents {
+  match /databases/{database}/documents {
 
     // Users collection (profile)
     match /users/{userId} {
@@ -192,18 +192,18 @@ match /databases/{database}/documents {
       // Messages inside group
       match /messages/{msgId} {
         allow read: if request.auth != null;
-        allow write: if request.auth != null; // any member can send msg
+        allow write: if request.auth != null;
       }
 
-      // Members subcollection
+      // Members inside group
       match /members/{memberId} {
         allow read: if request.auth != null;
-        allow write: if request.auth != null; // joining group allowed
+        allow write: if request.auth != null;
       }
     }
+  }
+}
 
-}
-}
 
 7. Promote a User to Admin
 
