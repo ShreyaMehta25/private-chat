@@ -205,7 +205,7 @@ match /databases/{database}/documents {
 }
 }
 
-7. Promote a User to Admin
+7. Promote a User to Admin (Compulsory)
 
 Start the app.
 
@@ -268,3 +268,5 @@ The application relies entirely on Firebase for authentication and database oper
 The project showcases integration with Firebase, real-time Firestore listeners, and role-based access control.
 
 The design is intentionally simple and professional for clarity.
+![Preview](image.png)
+![Preview1](image-1.png)
